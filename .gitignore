@@ -1,0 +1,9 @@
+# Archivos locales del sistema/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Paquetes comprimidos y respaldos locales
+*.zip
+*.bak

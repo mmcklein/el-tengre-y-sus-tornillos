@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ferretería El Tengre · Mostrador y bodega</title>
+  <link rel="stylesheet" href="styles.css?v=20261201-el-tengre">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">▦</div><div><strong>El Tengre</strong><small>Ferretería · demo local</small></div></div>
+    <div class="nav-caption">OPERACIONES</div>
+    <nav id="navigation" aria-label="Navegación principal">
+      <button data-page="dashboard" class="active"><span>◫</span> Mostrador</button>
+      <button data-page="productos"><span>▤</span> La Bodega</button>
+      <button data-page="movimientos"><span>⇄</span> Sube y Baja</button>
+      <button data-page="ventas"><span>▣</span> Caja del Tengre</button>
+      <button data-page="kardex"><span>▥</span> Libreta de Bodega</button>
+      <button data-page="cierre"><span>✓</span> Cuadre de Caja</button>
+    </nav>
+    <div class="nav-caption">SISTEMA</div>
+    <nav><button data-page="config"><span>⚙</span> Cajón de Copias</button></nav>
+    <div class="sidebar-foot"><span class="dot"></span> Prototipo · sin SUNAT real<br><small>Datos guardados en este navegador</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="crumb">El Tengre <span>/</span> <b id="top-title">Mostrador</b></div>
+      <div class="userbox"><label for="role">Usuario de prueba</label><select id="role"><option>Vendedor / Caja</option><option>Especialista</option><option>Supervisor</option><option>Administrador</option></select></div>
+    </header>
+    <section id="notice" class="notice"><b>MODO DEMOSTRACIÓN</b> — No genera comprobantes tributarios ni se comunica con SUNAT. Los datos de ejemplo son ficticios.</section>
+    <div id="app" class="content"></div>
+  </main>
+</div>
+<dialog id="modal" aria-label="Formulario"><div id="modal-body"></div></dialog>
+<section id="print-receipt" aria-label="Boleta interna"></section>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js?v=20261201-el-tengre"></script>
+</body>
+</html>
