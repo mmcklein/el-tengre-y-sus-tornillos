@@ -67,3 +67,7 @@ Se mantienen admin_prueba y consulta_prueba. Se agregan caja_prueba, especialist
 ### Pendiente
 
 SUNAT/OSE real, despliegue para varias computadoras, recuperación de contraseñas, permisos más detallados y validación exhaustiva del modelo de negocio en servidor. La aplicación sigue siendo local y la facturación impresa es interna.
+
+## Publicación de la demo completa
+
+Se agregan demo-data.json y setup_demo.py para reproducir los productos y las cinco cuentas de prueba desde GitHub. Se mantienen fuera de Git la base privada, las sesiones y los archivos de caché.

@@ -74,3 +74,16 @@ Las pruebas de negocio cubren compra, recepción parcial y exceso, abonos, venta
 El cierre por turno sigue disponible en Cuadre de Caja. El módulo Cierre diario / nocturno consolida los turnos, ventas, devoluciones y cobros. Requiere cerrar los turnos abiertos y bloquea operaciones del día. Supervisor y Administrador pueden reabrir con motivo; el cierre original se conserva.
 
 Consulta [README_CAMBIOS.md](README_CAMBIOS.md) para el registro de cambios, los roles y el catálogo de prueba.
+
+## Instalar la demo completa de GitHub
+
+En una instalación nueva:
+
+```bash
+git clone --branch verision2 git@github.com:mmcklein/el-tengre-y-sus-tornillos.git
+cd el-tengre-y-sus-tornillos
+python3 setup_demo.py
+python3 server.py
+```
+
+`demo-data.json` incluye los registros de ejemplo. `setup_demo.py` crea las cinco cuentas públicas visibles en el login y carga esos datos sin sobrescribir una instalación con registros. La base SQLite y las sesiones locales no se publican: se genera una base nueva. La aplicación requiere Python; no es únicamente HTML estático.
