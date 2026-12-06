@@ -37,7 +37,8 @@ La demo guarda cambios en `localStorage` del navegador y perfil en uso. Los dato
 - No incluye compras completas, devoluciones ni notas de crédito.
 
 ## Estructura
-
+aiai  u algo mas que se pueda jajas
+pan
 ```text
 el-tengre-y-sus-tornillos/
 ├── index.html
