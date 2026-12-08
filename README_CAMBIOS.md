@@ -71,3 +71,16 @@ SUNAT/OSE real, despliegue para varias computadoras, recuperación de contraseñ
 ## Publicación de la demo completa
 
 Se agregan demo-data.json y setup_demo.py para reproducir los productos y las cinco cuentas de prueba desde GitHub. Se mantienen fuera de Git la base privada, las sesiones y los archivos de caché.
+
+## 2026-12-08 · Navegación y formularios más claros
+
+- Gestión del negocio reúne Clientes y fiados, Proveedores, Compras, Cotizaciones, Devoluciones, Entregas y Reportes en pestañas horizontales dentro del panel. Incluye navegación con flechas, Inicio/Fin y desplazamiento horizontal en pantallas pequeñas.
+- Usuarios y permisos tiene acceso propio, lista de cuentas, explicación de roles y formulario con confirmación de contraseña y opción de mostrarla.
+- Ventas distingue Al contado y Al fiado; muestra saldo pendiente y exige cliente registrado y fecha de pago para una deuda. Permite registrar un cliente desde la venta conservando sus productos.
+- Clientes y proveedores validan documentos opcionales: DNI de 8 dígitos o RUC de 11. Celular peruano de 9 dígitos, empezando por 9, con prefijo opcional +51; se guarda normalizado. Se valida formato, no identidad ni existencia en RENIEC/SUNAT. El servidor también rechaza formatos incorrectos en contactos modificados.
+- Se conservan los cinco roles y el cierre diario/nocturno.
+- Verificado: pruebas JavaScript del negocio y tres pruebas Python; en navegador, alta de cliente desde venta, rechazo de +91, venta al fiado, formulario de usuarios y pestañas por teclado. Pruebas de navegador realizadas con base temporal, sin modificar los datos del negocio.
+
+### Corrección de carga de la interfaz
+
+Se versionan CSS y scripts y se desactiva su caché en el servidor local para evitar cargar el menú antiguo después de actualizar. Se verificó que la pestaña abierta conservaba el menú previo y que el servidor estaba detenido.
