@@ -109,6 +109,10 @@ def validate_access(role, old, new):
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *a, **kw): super().__init__(*a, directory=str(ROOT), **kw)
     def log_message(self, fmt, *args): pass
+    def end_headers(self):
+        if not self.path.startswith("/api/"):
+            self.send_header("Cache-Control", "no-store")
+        super().end_headers()
     def reply(self, code, body, cookie=None):
         payload=json.dumps(body).encode()
         self.send_response(code); self.send_header('Content-Type','application/json; charset=utf-8'); self.send_header('Cache-Control','no-store'); self.send_header('Content-Length',str(len(payload)))
