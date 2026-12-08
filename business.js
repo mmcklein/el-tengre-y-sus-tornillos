@@ -14,7 +14,7 @@ const quantitySum=xs=>round(xs.reduce((a,b)=>a+b,0),4);
 const reserved=pid=>quantitySum(db.quotes.filter(q=>q.reserved&&!q.sale&&q.status!=='cancelled'&&q.id!==linkedQuote).flatMap(q=>q.items.filter(i=>i.pid===pid).map(i=>i.qtyBase)));
 const act=(label,action,id='')=>`<button type="button" class="btn small" data-action="biz-${action}" data-id="${esc(id)}">${esc(label)}</button>`;
 const field=(name,label,value='',type='text',required=true)=>nField(name,label,value,type,required,type==='number'?'min="0" step="0.001"':'');
-const select=(name,label,items)=>`<div class="field"><label>${esc(label)}</label><select class="select" name="${name}">${items.map(([id,label])=>`<option value="${esc(id)}">${esc(label)}</option>`).join('')}</select></div>`;
+const select=(name,label,items)=>{const id='select-'+uid();return `<div class="field"><label for="${id}">${esc(label)}</label><select id="${id}" class="select" name="${name}">${items.map(([value,label])=>`<option value="${esc(value)}">${esc(label)}</option>`).join('')}</select></div>`};
 const methods=['Efectivo','Yape','Plin','Tarjeta','Transferencia'];
 const methodField=()=>select('method','Medio de pago',methods.map(x=>[x,x]));
 const form=(title,kind,body,id='')=>`<h2>${esc(title)}</h2><form data-business="${kind}" data-id="${esc(id)}" class="form-grid">${body}<div class="field full"><button class="btn primary">Guardar</button> ${act('Cancelar','close')}</div><p class="field full" role="alert" id="business-error"></p></form>`;
