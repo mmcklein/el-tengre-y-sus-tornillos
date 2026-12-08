@@ -6,8 +6,9 @@ vm.runInContext(`
 render=()=>{};toast=()=>{};closeModal=()=>{};
 function f(kind,values,id=''){return {dataset:{business:kind,id},values}}
 (async()=>{
+ assert.equal(documentPE('12345678','DNI'),'12345678');assert.equal(documentPE('20123456789','RUC'),'20123456789');assert.throws(()=>documentPE('123456789','DNI'));assert.throws(()=>documentPE('12345678','RUC'));assert.throws(()=>documentPE('abcd5678','DNI'));assert.equal(mobilePE('987654321'),'+51987654321');assert.equal(mobilePE('+51 987 654 321'),'+51987654321');assert.throws(()=>mobilePE('+91 987654321'));assert.throws(()=>mobilePE('887654321'));assert.throws(()=>mobilePE('98765432'));
  db.products.push({id:'p',sku:'P',name:'Tornillos',base:'unidad',stock:0,avg:0,price:2});
- await businessSubmit(f('supplier',{name:'Proveedor',document:'123',phone:'',address:'',contact:''}));
+ await businessSubmit(f('supplier',{name:'Proveedor',document:'12345678',phone:'',address:'',contact:''}));
  const supplier=db.suppliers[0];
  const purchase=f('purchase',{supplier:supplier.id,document:'F001',date:'2026-12-01',due:'2026-12-30',freight:'10'});
  purchase.querySelectorAll=()=>[{querySelector(sel){return {value:sel.includes('pid')?'p':sel.includes('qty')?'100':'1'}}}];
