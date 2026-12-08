@@ -3,6 +3,7 @@
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from contextlib import contextmanager
+import re
 import argparse, hashlib, hmac, json, secrets, sqlite3, time
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
@@ -29,6 +30,20 @@ def init():
         c.executescript('CREATE TABLE IF NOT EXISTS users (name TEXT PRIMARY KEY, salt TEXT, hash TEXT, role TEXT NOT NULL DEFAULT "admin"); CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, username TEXT, expires REAL); CREATE TABLE IF NOT EXISTS state(id INTEGER PRIMARY KEY CHECK(id=1), revision INTEGER, body TEXT); CREATE TABLE IF NOT EXISTS history(revision INTEGER PRIMARY KEY, date REAL, actor TEXT, body TEXT);')
 
 ROLES = {'admin', 'supervisor', 'specialist', 'cashier', 'reader'}
+
+def validate_contacts(old, new):
+    for collection in ('customers','suppliers'):
+        previous={p['id']:p for p in old.get(collection,[])}
+        for party in new.get(collection,[]):
+            if party==previous.get(party.get('id')): continue
+            doc=str(party.get('document','')).strip()
+            kind=party.get('documentType') or ('RUC' if len(doc)==11 else 'DNI')
+            if kind not in ('DNI','RUC'): raise ValueError('Selecciona DNI o RUC.')
+            if doc and not re.fullmatch(r'[0-9]{11}' if kind=='RUC' else r'[0-9]{8}',doc):
+                raise ValueError('DNI debe tener 8 dígitos y RUC 11, sin letras.')
+            phone=re.sub(r'[ ()-]','',str(party.get('phone','')).strip())
+            if phone and not re.fullmatch(r'(?:\+51)?9[0-9]{8}',phone):
+                raise ValueError('Celular peruano inválido: +51 y 9 dígitos que empiecen con 9.')
 
 def validate_access(role, old, new):
     changed={k for k in old.keys() | new.keys() if old.get(k, []) != new.get(k, [])}
@@ -174,7 +189,10 @@ class Handler(SimpleHTTPRequestHandler):
                 c.execute('BEGIN IMMEDIATE')
                 row=c.execute('SELECT revision,body FROM state WHERE id=1').fetchone(); actual=row[0] if row else 0
                 if revision!=actual: return self.reply(409,{'error':'Otra ventana guardó cambios. Recarga para trabajar con los datos actuales.'})
-                try: validate_access(user_role,json.loads(row[1]) if row else {},body)
+                try:
+                    old=json.loads(row[1]) if row else {}
+                    validate_access(user_role,old,body)
+                    validate_contacts(old,body)
                 except ValueError as e: return self.reply(403,{'error':str(e)})
                 if row: c.execute('INSERT OR REPLACE INTO history VALUES(?,?,?,?)',(actual,time.time(),actor,row[1]))
                 c.execute('INSERT OR REPLACE INTO state VALUES(1,?,?)',(actual+1,serialized))
