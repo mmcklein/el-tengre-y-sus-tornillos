@@ -53,4 +53,13 @@ class PermissionTest(unittest.TestCase):
   attempted=copy.deepcopy(active);attempted['closures']=closed['closures']
   with self.assertRaises(ValueError):server.validate_access('admin',active,attempted)
 
+class ContactTest(unittest.TestCase):
+ def test_peruvian_contact_formats(self):
+  def data(doc,phone,kind='DNI'):
+   return {'customers':[{'id':'c','document':doc,'documentType':kind,'phone':phone}]}
+  server.validate_contacts({},data('12345678','+51 987654321'))
+  server.validate_contacts({},data('20123456789','987654321','RUC'))
+  for doc,phone,kind in [('123','987654321','DNI'),('12345678','+91987654321','DNI'),('12345678','887654321','DNI'),('12345678','','RUC')]:
+   with self.assertRaises(ValueError):server.validate_contacts({},data(doc,phone,kind))
+
 if __name__=='__main__':unittest.main()
